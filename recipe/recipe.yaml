@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtailstreamforms
+  version: "5.3.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtailstreamforms/wagtailstreamforms-${{ version }}.tar.gz
+  sha256: 4c07e419f3b73d4a41a8d1e0cd353d40430e6cf462f63d2898b703d04b68a271
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - django
+    - django-recaptcha >=4.0.0
+    - psycopg >=3.2.9
+    - tox >=4.26.0
+    - wagtail-modeladmin >=2.2.0
+    - python >=${{ python_min }}
+    - wagtail >=6.0,<8.0
+    - unidecode >=0.04.14,<2.0
+    - wagtail-generic-chooser >=0.8
+
+tests:
+  - python:
+      imports:
+        - wagtailstreamforms
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Wagtail forms in a streamfield
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/AccentDesign/wagtailstreamforms/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
